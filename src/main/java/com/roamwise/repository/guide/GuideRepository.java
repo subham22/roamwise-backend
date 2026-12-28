@@ -15,7 +15,10 @@ public interface GuideRepository extends JpaRepository<Guide, Integer> {
     Optional<Guide> findBySlug(String slug);
     List<Guide> findByStatus(Status status);
 
-    @Query("select g.id from Guide g where g.status = com.roamwise.entity.guide.Status.PUBLISHED and g.travelInfo is null")
+    // Also picks up guides whose travel info predates the where-to-stay / food / place-description fields
+    @Query("""
+            select g.id from Guide g where g.status = com.roamwise.entity.guide.Status.PUBLISHED
+            and (g.travelInfo is null or g.travelInfo not like '%"whereToStay":"%')""")
     List<Integer> findPublishedIdsWithoutTravelInfo();
 
     @Query("""

@@ -84,7 +84,8 @@ public class GuideGenerationService {
             try {
                 String json = openAiService.generateGuideInfo(prompt);
                 GuideTravelInfo info = objectMapper.readValue(json, GuideTravelInfo.class);
-                if (info.overview() == null || info.faqs() == null || info.faqs().isEmpty()) {
+                if (info.overview() == null || info.faqs() == null || info.faqs().isEmpty()
+                        || info.whereToStay() == null || info.places() == null || info.places().isEmpty()) {
                     throw new IllegalStateException("travel info incomplete");
                 }
                 return objectMapper.writeValueAsString(info); // normalised: drops unknown fields

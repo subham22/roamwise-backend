@@ -83,10 +83,14 @@ public class OpenAiService {
           "gettingAround": "string, 40-70 words: local transport options and rough local fares",
           "budget": "string, 50-80 words: approximate per-person daily cost in INR (₹) for budget, mid-range and comfortable travellers",
           "tips": ["4 to 6 specific, practical tips, one sentence each"],
-          "faqs": [ { "question": "string", "answer": "string, 30-60 words" } ]
+          "faqs": [ { "question": "string", "answer": "string, 30-60 words" } ],
+          "whereToStay": "string, 60-90 words: the best areas or neighbourhoods to stay in, which suits whom (budget, families, couples) and why",
+          "foodToTry": ["4 to 6 local dishes or food experiences, each as 'Dish name: one sentence on what it is and where it is commonly found'"],
+          "places": [ { "name": "string, copied exactly from the itinerary list", "about": "string, 40-70 words: what the place is, what to see or do there, how long to spend and one practical tip" } ]
         }
 
         Write 5 faqs that real travellers search for, e.g. "Is N days enough for X?", "What is the best time to visit X?", "How much does a trip to X cost?", "How do I reach X?", plus one specific to the destination.
+        Write one "places" entry for every real place in the itinerary list, using its exact name; skip meal breaks, rest stops and other entries that are not places.
         Write in plain, friendly English for Indian travellers. Use only facts you are confident are accurate; describe prices as approximate. Do not invent hotel or restaurant names.
         """;
 
